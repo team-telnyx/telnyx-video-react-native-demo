@@ -1,0 +1,26 @@
+# Added by HiveX: runs this repository's tests on pull requests into
+# hive/dev, so HiveX's pull requests have a check that must pass.
+# Change it as you like (keep the job's name, or pick the new check
+# in HiveX's repository settings).
+name: HiveX tests
+on:
+  pull_request:
+    branches: ["hive/dev"]
+permissions:
+  contents: read
+jobs:
+  tests:
+    name: HiveX tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - name: Package managers
+        run: corepack enable
+      - name: Dependencies
+        run: yarn install
+      - name: Tests
+        run: npx jest --ci
